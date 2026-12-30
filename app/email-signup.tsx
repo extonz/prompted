@@ -4,7 +4,7 @@ export function EmailSignup() {
   return (
     <div className="signup-wrap" id="join">
       <form className="signup-form" action={RSVP_URL} method="get">
-        <label className="sr-only" htmlFor="rsvp-email">Your email address</label>
+        <label className="sr-only" htmlFor="rsvp-email">Your email</label>
         <input
           className="signup-input"
           id="rsvp-email"
@@ -14,9 +14,9 @@ export function EmailSignup() {
           autoComplete="email"
           required
         />
-        <button className="signup-button" type="submit">RSVP</button>
+        <button className="signup-button" type="submit">Let's go</button>
       </form>
-      <p className="signup-note">Enter your email address to continue to the RSVP form.</p>
+      <p className="signup-note">Drop your email and we'll send you over to the RSVP form. Easy.</p>
     </div>
   )
 }
