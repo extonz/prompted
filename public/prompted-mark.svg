@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 54" fill="none">
+  <g transform="translate(2 2)">
+    <path d="M25 0 48 13v26L25 52 2 39V13L25 0Z" fill="#EC3750" stroke="#17171D" stroke-width="2.5"/>
+    <path d="M25 10v31M10 18l30 17M40 18 10 35" stroke="#FFF6EB" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="25" cy="26" r="5" fill="#F1C40F" stroke="#17171D" stroke-width="1.5"/>
+  </g>
+  <text x="62" y="37" fill="#17171D" font-family="Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-1.7">prompted</text>
+</svg>
