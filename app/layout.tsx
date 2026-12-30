@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import '@hackclub/theme/css'
 import './globals.css'
-import { Elements } from './elements'
+import { HackClubElements } from './elements'
 
 export const metadata: Metadata = {
   title: 'Prompted — Build an AI that does one thing well',
@@ -17,7 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Elements />
+        <HackClubElements />
         {children}
       </body>
     </html>
