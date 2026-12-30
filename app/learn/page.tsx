@@ -8,7 +8,7 @@ export const metadata = {
 export default function LearnPage() {
   return (
     <main className="learn-page">
-      <hc-nav sticky>
+      <hc-nav sticky logo-href="/">
         <a slot="logo" className="nav-wordmark" href="/">Prompted</a>
         <a href="/">Home</a>
         <a href="/#join">RSVP</a>
@@ -130,6 +130,10 @@ export default function LearnPage() {
         <span slot="about">A Hack Club YSWS about building and training small AI models.</span>
         <span slot="social"></span>
         <span slot="legal">Made with Hack Club.</span>
+        <hc-footer-column heading="Explore">
+          <a href="/">Home</a>
+          <a href="/#join">RSVP</a>
+        </hc-footer-column>
       </hc-footer>
     </main>
   )
