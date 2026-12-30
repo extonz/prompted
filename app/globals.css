@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 :root {
   color-scheme: dark;
   --hc-background: #0b0c0f;
@@ -31,7 +33,7 @@ a { color: inherit; }
 hc-nav { --hc-nav-max-width: 1200px; --hc-nav-bg: rgba(11, 12, 15, 0.88); }
 .nav-wordmark, .footer-wordmark {
   color: #f4f1ed;
-  font-family: var(--hc-font-display, Georgia, serif);
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -56,14 +58,14 @@ hc-footer { margin-top: auto; }
   text-transform: uppercase;
 }
 .eyebrow::before { width: 22px; height: 1px; background: #ec3750; content: ""; }
-h1, h2, h3 { font-family: var(--hc-font-display, Georgia, serif); }
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
 .rsvp-main h1 {
   margin: 0;
   color: #f7f4ef;
-  font-family: var(--hc-font-sans, Arial, sans-serif);
+  font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(5rem, 14vw, 9.5rem);
-  font-weight: 800;
-  letter-spacing: -.085em;
+  font-weight: 700;
+  letter-spacing: -.075em;
   line-height: .92;
 }
 .rsvp-subtitle {
