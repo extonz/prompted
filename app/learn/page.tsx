@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export const metadata = {
   title: 'About Prompted',
-  description: 'Learn what Prompted is and how the Hack Club YSWS works.'
+  description: 'The lowdown on Prompted, a Hack Club YSWS for building small AI models.'
 }
 
 export default function LearnPage() {
@@ -15,122 +15,128 @@ export default function LearnPage() {
       </hc-nav>
 
       <article className="learn-content">
-        <Link className="back-link" href="/">← Back to RSVP</Link>
-        <p className="eyebrow">ABOUT THE PROJECT</p>
-        <h1>What is Prompted?</h1>
+        <Link className="back-link" href="/">← Back home</Link>
+        <p className="eyebrow">THE LOWDOWN</p>
+        <h1>So, what's Prompted?</h1>
         <p className="learn-lead">
-          Prompted is a Hack Club YSWS where you learn about machine learning by
-          building a small AI model of your own. Choose a focused task, train a
-          model to do it, and improve it as you go.
+          Prompted is a Hack Club YSWS where you build a small AI model of your own.
+          Pick a task, teach a model to handle it, test what happens, and keep
+          tweaking until it works. No giant AI required.
         </p>
 
         <section className="readme-section">
-          <h2>The idea</h2>
+          <h2>The whole idea</h2>
           <p>
-            Start with a simple task. Your model could sort items into categories,
-            recognize a pattern, or answer a specific kind of question. Prepare
-            examples, train it, test the results, and make improvements.
+            Start with one specific thing you want your model to do. Maybe it sorts
+            stuff into categories, spots patterns, or answers a very particular
+            kind of question. Give it examples, train it, see where it messes up,
+            then make it better.
           </p>
           <p>
-            The goal is to understand how models learn through a practical project.
-            You do not need to build a large or complicated AI system.
+            You're here to learn how models actually learn by building something
+            real. You don't need to make the next ChatGPT. Small and focused is
+            totally the point.
           </p>
         </section>
 
         <section className="readme-section">
-          <h2>Choose how to build</h2>
-          <h3>Build a model from scratch</h3>
+          <h2>Pick your path</h2>
+          <h3>Build from scratch</h3>
           <p>
-            Create a small model for a specific task. Choose an approach, prepare
-            training examples, train the model, and evaluate how well it works.
+            Start with a blank slate and make a small model for your task. Choose
+            an approach, put together some training examples, train it, and check
+            how well it does.
           </p>
           <h3>Fine-tune an existing model</h3>
           <p>
-            Start with a model that already exists and specialize it for your
-            project. Prepare a focused dataset, fine-tune the model, and compare
-            its results before and after training.
+            Got a model that's already close to what you need? Give it a more
+            specific job. Prepare a focused dataset, fine-tune it, and compare
+            what it could do before and after.
           </p>
-          <p>Both approaches are valid. Choose the one that best fits your idea.</p>
+          <p>Either route works. Pick the one that fits your idea best.</p>
         </section>
 
         <section className="readme-section">
-          <h2>How the YSWS works</h2>
+          <h2>How it works</h2>
           <ol>
-            <li>Choose an idea and start working on your AI project.</li>
-            <li>Track the time you spend on eligible project work.</li>
-            <li>Submit your project and tracked time for review.</li>
-            <li>Receive tokens for approved hours and use them in the Prompted Store.</li>
+            <li>Come up with an idea and start building your model.</li>
+            <li>Track the time you spend working on your project.</li>
+            <li>Send in your project and tracked hours for review.</li>
+            <li>Get tokens for approved hours and spend them in the Prompted Store.</li>
           </ol>
           <p>
-            The proposed reward rate is <strong>5 tokens per approved hour</strong>.
-            For example, 10 approved hours would earn 50 tokens.
+            The proposed rate is <strong>5 tokens per approved hour</strong>.
+            So, 10 approved hours would get you 50 tokens.
           </p>
           <p>
-            Tracked time is reviewed and is not automatically approved. Submissions
-            should show genuine progress on your Prompted project.
+            Hours aren't auto-approved, though. Your submission needs to show
+            actual work and progress on your Prompted project.
           </p>
         </section>
 
         <section className="readme-section">
-          <h2>Time tracking</h2>
+          <h2>Tracking your time</h2>
           <p>
-            Kairos is the preferred time tracker. Hackatime can also be used.
-            More information about eligible activities and the review process will
-            be published before the program opens.
+            Kairos is our preferred time tracker, but Hackatime can also be used.
+            We'll share the full rules for eligible work and reviews before the
+            program kicks off.
           </p>
           <p>
-            Eligible work may include building your model, preparing data, training,
-            testing, debugging, and documenting your experiments.
+            That can include building your model, preparing data, training,
+            testing, debugging, and writing down what you learned.
           </p>
         </section>
 
         <section className="readme-section">
-          <h2>The Prompted Store</h2>
-          <p>Tokens are intended to be used for resources that help you continue building, including:</p>
+          <h2>What's in the Store?</h2>
+          <p>
+            Tokens are meant to help you keep building. The plan is to have things
+            like:
+          </p>
           <ul>
             <li>AI subscriptions and software.</li>
-            <li>Hardware, such as tablets and Framework laptops.</li>
-            <li>Project grants.</li>
+            <li>Hardware, like tablets and Framework laptops.</li>
+            <li>Grants for cool projects.</li>
           </ul>
           <p>
-            The catalogue, availability, and token prices are still being finalized.
-            Confirmed details will be published before the program begins.
+            The catalogue, availability, and token prices are still being figured
+            out. We'll post the confirmed details before the program starts.
           </p>
         </section>
 
         <section className="readme-section">
-          <h2>Do I need powerful hardware?</h2>
+          <h2>Do I need a monster PC?</h2>
           <p>
-            No. Projects should start small and match the hardware available to you.
-            Many experiments can run on an ordinary computer, depending on the model
-            and task you choose.
+            Nope. Start small and work with the hardware you've got. Depending on
+            your model and task, plenty of experiments can run on a regular
+            computer.
           </p>
         </section>
 
         <section className="readme-section">
-          <h2>Frequently asked questions</h2>
-          <h3>Do I need previous machine learning experience?</h3>
-          <p>No. You can learn the concepts as you work on your project.</p>
-          <h3>Does my project need to use a language model?</h3>
-          <p>No. Classifiers, small neural networks, and other specialized models are also suitable.</p>
-          <h3>Can I use an existing model?</h3>
-          <p>Yes. Fine-tuning or specializing an existing model is one of the project paths.</p>
-          <h3>Can my first project be simple?</h3>
-          <p>Yes. A focused project is a good way to learn and demonstrate what you have built.</p>
+          <h2>Quick questions</h2>
+          <h3>Do I need to know machine learning already?</h3>
+          <p>Nope. Learn the basics as you build. That's the fun part.</p>
+          <h3>Does it have to be a language model?</h3>
+          <p>Not at all. Classifiers, small neural networks, and other specialized models are welcome too.</p>
+          <h3>Can I use a model that already exists?</h3>
+          <p>Yep. Fine-tuning or specializing an existing model is one of the ways to take part.</p>
+          <h3>Can I keep my first project simple?</h3>
+          <p>Please do. A small project that works is a great place to start.</p>
         </section>
 
         <p className="readme-end">
-          Program details, eligibility, review rules, and store availability are
-          subject to final confirmation. <Link href="/#join">RSVP for Prompted →</Link>
+          Eligibility, review rules, rewards, and Store details still need final
+          confirmation. <Link href="/#join">Sounds good? RSVP here →</Link>
         </p>
       </article>
 
       <hc-footer logo-href="/">
         <a slot="logo" className="footer-wordmark" href="/">Prompted</a>
-        <span slot="about">A Hack Club YSWS about building and training small AI models.</span>
+        <span slot="about">A Hack Club YSWS for making small AI models that do cool, useful stuff.</span>
         <span slot="social"></span>
         <span slot="legal">Made with Hack Club.</span>
-        <hc-footer-column heading="Explore">
+        <hc-footer-column heading="Take a look">
           <a href="/">Home</a>
           <a href="/#join">RSVP</a>
         </hc-footer-column>
