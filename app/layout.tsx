@@ -1,20 +1,25 @@
 import type { Metadata } from 'next'
+import '@hackclub/theme/css'
 import './globals.css'
+import { Elements } from './elements'
 
 export const metadata: Metadata = {
-  title: 'Prompted — Teach a machine something new',
-  description: 'Build a tiny AI that does one thing really well. A Hack Club YSWS for curious builders.',
+  title: 'Prompted — Build an AI that does one thing well',
+  description: 'Learn how AI models work by building and training one of your own. A Hack Club YSWS.',
   openGraph: {
-    title: 'Prompted — Teach a machine something new',
-    description: 'Build a tiny AI that does one thing really well.',
+    title: 'Prompted — Build an AI that does one thing well',
+    description: 'Learn how AI models work by building and training one of your own.',
     type: 'website'
   }
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Elements />
+        {children}
+      </body>
     </html>
   )
 }
