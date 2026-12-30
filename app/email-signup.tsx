@@ -14,9 +14,9 @@ export function EmailSignup() {
           autoComplete="email"
           required
         />
-        <button className="signup-button" type="submit">Count me in</button>
+        <button className="signup-button" type="submit">RSVP</button>
       </form>
-      <p className="signup-note">No spam, just the RSVP. welp, unless you typo your email.</p>
+      <p className="signup-note">Enter your email address to continue to the RSVP form.</p>
     </div>
   )
 }
