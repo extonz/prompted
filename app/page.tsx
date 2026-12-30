@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { EmailSignup } from './email-signup'
 
 export default function Home() {
@@ -9,16 +10,16 @@ export default function Home() {
       </header>
 
       <section className="rsvp-main" aria-labelledby="page-title">
-        <p className="eyebrow">Y000, LET'S MAKE SOMETHING</p>
+        <p className="eyebrow">Y000, YOU FOUND US</p>
         <h1 id="page-title">Teach a machine <span>something new.</span></h1>
         <p className="intro">
-          Build a tiny AI, teach it a very specific thing, and see what happens.
-          From-scratch models or fine-tuning — your call. No big-brain experience needed.
+          Build a tiny AI that does one thing really well. Start from scratch or
+          teach an existing model a new trick. Small experiments absolutely count.
         </p>
 
         <EmailSignup />
 
-        <p className="tiny-note">uh oh, curious already? you're in the right place.</p>
+        <p className="learn-link"><Link href="/learn">Learn more <span aria-hidden="true">→</span></Link></p>
       </section>
 
       <footer className="site-footer">
