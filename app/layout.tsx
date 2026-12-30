@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: 'Prompted — Teach a machine something new',
   description:
     'A Hack Club YSWS for curious builders. Train tiny, specialized AI models, learn by experimenting, and earn tokens for approved hours.',
-  metadataBase: new URL('https://prompted.hackclub.com'),
   openGraph: {
     title: 'Prompted — Teach a machine something new',
     description:
