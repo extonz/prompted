@@ -1,14 +1,12 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 const RSVP_URL = 'https://hackclub.rsvp/prompted'
 
 export function EmailSignup() {
-  const signupRef = useRef<HTMLElement>(null)
-
   useEffect(() => {
-    const element = signupRef.current
+    const element = document.querySelector('hc-email-signup')
     if (!element) return
 
     const handleSubmit = (event: Event) => {
@@ -29,7 +27,6 @@ export function EmailSignup() {
   return (
     <div className="signup-wrap" id="join">
       <hc-email-signup
-        ref={signupRef as React.RefObject<HTMLElement>}
         button-label="Get started"
         label="Your email address"
         placeholder="you@example.com"
