@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
 :root {
   --hc-background: #fff6eb;
   --hc-foreground: #17171d;
@@ -47,7 +49,7 @@ hc-footer a { text-underline-offset: 3px; }
 .art-answer::after { content: ''; position: absolute; z-index: -1; left: -10px; right: 0; bottom: 0; height: 48px; background: #d9f0e5; transform: rotate(1.5deg); }
 .art-answer strong { font-family: var(--hc-font-display), Georgia, serif; font-size: 54px; font-weight: 400; line-height: 1; }
 .art-answer b { color: #238a68; font-size: 19px; }
-.art-scribble { position: absolute; right: 5px; bottom: -6px; color: #72262c; font-family: var(--hc-font-display), Georgia, serif; font-size: 19px; font-style: italic; transform: rotate(-7deg); }
+.art-scribble { position: absolute; right: 5px; bottom: -6px; color: #72262c; font-family: "Balsamiq Sans", var(--hc-font-display), cursive; font-size: 19px; font-style: italic; transform: rotate(-7deg); }
 .hero-bottom { position: absolute; right: var(--hc-gutter); bottom: 24px; left: var(--hc-gutter); display: flex; justify-content: space-between; color: rgba(23,23,29,.52); font-family: var(--hc-font-mono), monospace; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
 .hero-bottom a { text-decoration: none; }
 .intro-band { background: #17171d; color: #fff6eb; }
