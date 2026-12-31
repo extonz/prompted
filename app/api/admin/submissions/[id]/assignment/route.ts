@@ -11,7 +11,7 @@ export async function PUT(request: Request, context: Context) {
   if (body.reviewer_id !== null && typeof body.reviewer_id !== 'string') {
     return Response.json({ error: 'Elige una persona del equipo.' }, { status: 400 })
   }
-  const { error } = await getSupabaseAdmin().rpc('prompted_assign_reviewer', {
+  const { error } = await (getSupabaseAdmin() as any).rpc('prompted_assign_reviewer', {
     p_actor_id: auth.profile!.id, p_project_id: id, p_reviewer_id: body.reviewer_id || null,
   })
   if (error) return Response.json({ error: 'No se pudo actualizar la asignación.' }, { status: 409 })
