@@ -82,7 +82,7 @@ declare
   current_status text;
 begin
   select role into actor_role from public.profiles where id = p_actor_id;
-  if actor_role not in ('admin','reviewer') then
+  if actor_role is null or actor_role not in ('admin','reviewer') then
     raise exception 'not authorized';
   end if;
   if p_verdict not in ('approved','changes_requested','rejected') or char_length(trim(p_note)) < 8 then
@@ -116,15 +116,17 @@ declare
   target_role text;
 begin
   select role into actor_role from public.profiles where id = p_actor_id;
-  if actor_role <> 'admin' then raise exception 'not authorized'; end if;
+  if actor_role is distinct from 'admin' then raise exception 'not authorized'; end if;
   if not exists (select 1 from public.projects where id = p_project_id) then raise exception 'project missing'; end if;
   delete from public.review_assignments where project_id = p_project_id;
   if p_reviewer_id is not null then
     select role into target_role from public.profiles where id = p_reviewer_id;
-    if target_role not in ('admin','reviewer') then raise exception 'reviewer missing'; end if;
+    if target_role is null or target_role not in ('admin','reviewer') then raise exception 'reviewer missing'; end if;
     insert into public.review_assignments(project_id, reviewer_id, assigned_by)
       values (p_project_id, p_reviewer_id, p_actor_id);
   end if;
+  update public.projects set status = 'in_review', updated_at = now()
+    where id = p_project_id and status = 'submitted';
   insert into public.project_events(project_id, actor_id, kind, details)
     values (p_project_id, p_actor_id, 'review_assignment',
       jsonb_build_object('reviewer_id', p_reviewer_id));
@@ -149,3 +151,29 @@ revoke all on function public.prompted_review_submission(uuid,uuid,text,text) fr
 revoke all on function public.prompted_assign_reviewer(uuid,uuid,uuid) from public, anon, authenticated;
 grant execute on function public.prompted_review_submission(uuid,uuid,text,text) to service_role;
 grant execute on function public.prompted_assign_reviewer(uuid,uuid,uuid) to service_role;
+
+create or replace function public.prompted_ship_project(p_owner_id uuid, p_project_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  current_status text;
+  project_owner uuid;
+begin
+  select user_id, status into project_owner, current_status
+    from public.projects where id = p_project_id for update;
+  if project_owner is null or project_owner <> p_owner_id then raise exception 'not project owner'; end if;
+  if current_status not in ('draft','changes_requested') then raise exception 'project not shippable'; end if;
+  if not exists (select 1 from public.projects where id = p_project_id and repo_url is not null and length(trim(repo_url)) > 0) then
+    raise exception 'repository required';
+  end if;
+  update public.projects set status = 'submitted', shipped_at = now(), updated_at = now() where id = p_project_id;
+  insert into public.project_events(project_id, actor_id, kind, details)
+    values (p_project_id, p_owner_id, 'shipped', jsonb_build_object('submitted_at', now()));
+  return jsonb_build_object('project_id', p_project_id, 'status', 'submitted');
+end;
+$$;
+revoke all on function public.prompted_ship_project(uuid,uuid) from public, anon, authenticated;
+grant execute on function public.prompted_ship_project(uuid,uuid) to service_role;
