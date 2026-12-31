@@ -324,7 +324,7 @@ export default function WorkspacePage() {
             <form className="project-form" onSubmit={saveProject}>
               <label>Project name<input required minLength={2} maxLength={100} value={form.title} onChange={event => setForm({ ...form, title: event.target.value })} placeholder="A name people will remember" /></label>
               <label>What are you building?<textarea rows={4} maxLength={3000} value={form.description} onChange={event => setForm({ ...form, description: event.target.value })} placeholder="A couple of sentences is plenty." /></label>
-              <label>GitHub repository<input required type="url" value={form.repo_url} onChange={event => setForm({ ...form, repo_url: event.target.value })} placeholder="https://github.com/you/project" /><span className="form-hint">The repo is required before you can ship a project.</span></label>
+              <label>GitHub repository<input type="url" value={form.repo_url} onChange={event => setForm({ ...form, repo_url: event.target.value })} placeholder="https://github.com/you/project" /><span className="form-hint">Add a repository before you ship. You can start with an idea and add the link later.</span></label>
               <label>Live demo <span className="form-hint">Optional</span><input type="url" value={form.demo_url} onChange={event => setForm({ ...form, demo_url: event.target.value })} placeholder="https://your-project.com" /></label>
               <div className="modal-actions"><button type="button" className="button button-secondary" onClick={() => setModal(null)} disabled={busy}>Cancel</button><button className="button button-primary" disabled={busy}>{busy ? 'Saving…' : modal === 'edit' ? 'Save changes →' : 'Create project →'}</button></div>
             </form>
