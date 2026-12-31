@@ -9,9 +9,9 @@ export async function GET(_request: Request, context: Context) {
   const { id } = await context.params
   const db = getSupabaseAdmin()
   const { data: project } = await db.from('projects').select('id').eq('id', id).eq('user_id', auth.profile!.id).maybeSingle()
-  if (!project) return Response.json({ error: 'No encontramos ese proyecto.' }, { status: 404 })
+  if (!project) return Response.json({ error: 'We couldn’t find that project.' }, { status: 404 })
   const { data, error } = await db.from('review_decisions').select('id,verdict,note,created_at')
     .eq('project_id', id).order('created_at', { ascending: false })
-  if (error) return Response.json({ error: 'No se pudo cargar el comentario del equipo.' }, { status: 503 })
+  if (error) return Response.json({ error: 'Couldn’t load the review team’s notes.' }, { status: 503 })
   return Response.json({ feedback: data || [] })
 }
