@@ -12,6 +12,7 @@ const labels:Record<string,string>={draft:'En marcha',submitted:'Enviada',in_rev
 
 export default function WorkspacePage(){
  const [user,setUser]=useState<User|null>(null),[projects,setProjects]=useState<Project[]>([]),[selectedId,setSelectedId]=useState<string|null>(null),[logs,setLogs]=useState<Log[]>([])
+ const [feedback,setFeedback]=useState<Feedback[]>([])
  const [loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState(''),[creating,setCreating]=useState(false),[writing,setWriting]=useState(false)
  const [form,setForm]=useState({title:'',description:'',repo_url:'',demo_url:''}),[log,setLog]=useState({title:'',body:''})
  const selected=useMemo(()=>projects.find(p=>p.id===selectedId)||null,[projects,selectedId])
