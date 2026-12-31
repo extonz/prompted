@@ -97,6 +97,7 @@ export default function WorkspacePage() {
         <a slot="logo" className="workspace-wordmark" href="/app">Prompted<span>.</span></a>
         <a href="/">Website</a>
         <a href="/learn">How it works</a>
+        <a href="/admin">Admin preview</a>
       </hc-nav>
 
       <div className="workspace-frame">
