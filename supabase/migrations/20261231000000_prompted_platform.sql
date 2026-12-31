@@ -172,7 +172,7 @@ declare
 begin
   select user_id, status into project_owner, current_status
     from public.projects where id = p_project_id for update;
-  if project_owner is null or project_owner <> p_owner_id then raise exception 'not project owner'; end if;
+  if project_owner is null or project_owner is distinct from p_owner_id then raise exception 'not project owner'; end if;
   if current_status not in ('draft','changes_requested') then raise exception 'project not shippable'; end if;
   if not exists (select 1 from public.projects where id = p_project_id and repo_url is not null and length(trim(repo_url)) > 0) then
     raise exception 'repository required';
