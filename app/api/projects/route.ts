@@ -11,7 +11,7 @@ export async function GET() {
     if (error) throw error
     return Response.json({ projects: data || [] })
   } catch {
-    return Response.json({ error: 'No se pudieron cargar tus proyectos.' }, { status: 503 })
+    return Response.json({ error: 'Couldn’t load your projects.' }, { status: 503 })
   }
 }
 
@@ -24,11 +24,11 @@ export async function POST(request: Request) {
     const description = typeof body.description === 'string' ? body.description.trim() : ''
     const repoUrl = typeof body.repo_url === 'string' ? body.repo_url.trim() : ''
     const demoUrl = typeof body.demo_url === 'string' ? body.demo_url.trim() : ''
-    if (title.length < 2 || title.length > 100) return Response.json({ error: 'El nombre debe tener entre 2 y 100 caracteres.' }, { status: 400 })
-    if (description.length > 3000) return Response.json({ error: 'La descripción no puede superar los 3.000 caracteres.' }, { status: 400 })
+    if (title.length < 2 || title.length > 100) return Response.json({ error: 'Project names need to be between 2 and 100 characters.' }, { status: 400 })
+    if (description.length > 3000) return Response.json({ error: 'Keep the description under 3,000 characters.' }, { status: 400 })
     for (const value of [repoUrl, demoUrl].filter(Boolean)) {
       try { const url = new URL(value); if (!['http:', 'https:'].includes(url.protocol)) throw new Error() }
-      catch { return Response.json({ error: 'Los enlaces deben ser URLs válidas que empiecen por https://.' }, { status: 400 }) }
+      catch { return Response.json({ error: 'Links need to be valid http:// or https:// URLs.' }, { status: 400 }) }
     }
     const { data, error } = await getSupabaseAdmin().from('projects').insert({
       user_id: auth.profile!.id, title, description, repo_url: repoUrl || null, demo_url: demoUrl || null,
@@ -36,6 +36,6 @@ export async function POST(request: Request) {
     if (error) throw error
     return Response.json({ project: data }, { status: 201 })
   } catch {
-    return Response.json({ error: 'No se pudo crear el proyecto. Inténtalo de nuevo.' }, { status: 503 })
+    return Response.json({ error: 'Couldn’t create that project. Give it another try.' }, { status: 503 })
   }
 }
