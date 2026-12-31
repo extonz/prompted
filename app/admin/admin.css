@@ -107,3 +107,6 @@
   .admin-decision-buttons > button { flex: 1; }
   .admin-detail-top { flex-direction: column; }
 }
+.admin-header-actions { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+.admin-header-actions .button { min-height: 36px; }
+@media (max-width: 560px) { .admin-header-actions { width: 100%; justify-content: space-between; } }
