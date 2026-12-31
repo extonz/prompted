@@ -11,16 +11,16 @@ export async function POST(request: Request, context: Context) {
   const verdict = body.verdict
   const note = typeof body.note === 'string' ? body.note.trim() : ''
   if (!['approved','changes_requested','rejected'].includes(verdict || '')) {
-    return Response.json({ error: 'Elige una decisión válida.' }, { status: 400 })
+    return Response.json({ error: 'Choose a valid review decision.' }, { status: 400 })
   }
   if (note.length < 8 || note.length > 3000) {
-    return Response.json({ error: 'Escribe una nota de al menos 8 caracteres para explicar la decisión.' }, { status: 400 })
+    return Response.json({ error: 'Add a note of at least 8 characters so the maker knows why.' }, { status: 400 })
   }
   const { data, error } = await (getSupabaseAdmin() as any).rpc('prompted_review_submission', {
     p_actor_id: auth.profile!.id, p_project_id: id, p_verdict: verdict, p_note: note,
   })
   if (error) {
-    const message = error.message.includes('not reviewable') ? 'Esta entrega ya no está pendiente de revisión.' : 'No se pudo guardar la decisión.'
+    const message = error.message.includes('not reviewable') ? 'This submission isn’t waiting for review anymore.' : 'Couldn’t save that decision.'
     return Response.json({ error: message }, { status: 409 })
   }
   return Response.json({ result: data })
