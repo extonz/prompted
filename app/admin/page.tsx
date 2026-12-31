@@ -119,7 +119,7 @@ export default function AdminPage() {
           <div className="admin-profile"><div className="admin-avatar">P</div><div><strong>Review desk</strong><span>Submissions & feedback</span></div></div>
           <div className="admin-nav-label">THE QUEUE</div>
           {filters.map(key => (
-            <button key={key} className={filter === key ? 'admin-nav active' : 'admin-nav'} onClick={() => setFilter(key)}>
+            <button key={key} className={filter === key ? 'admin-nav active' : 'admin-nav'} onClick={() => { setFilter(key); setSelectedId(null) }}>
               {key === 'all' ? 'Everything shipped' : labels[key]}
               <span>{key === 'all' ? items.filter(project => project.status !== 'draft').length : items.filter(project => project.status === key).length}</span>
             </button>
