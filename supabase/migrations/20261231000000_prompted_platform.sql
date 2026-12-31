@@ -92,6 +92,9 @@ begin
   if current_status is null or current_status not in ('submitted','in_review','changes_requested') then
     raise exception 'not reviewable';
   end if;
+  if exists (select 1 from public.projects where id = p_project_id and user_id = p_actor_id) then
+    raise exception 'cannot review own project';
+  end if;
   update public.projects
     set status = p_verdict, updated_at = now()
     where id = p_project_id;
