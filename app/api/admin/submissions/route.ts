@@ -46,6 +46,7 @@ export async function GET(request: Request) {
         reviewers: assignedByProject.get(project.id) || [],
       })),
       reviewers: reviewers || [],
+      can_assign: auth.profile!.role === 'admin',
     })
   } catch {
     return Response.json({ error: 'No se pudo cargar la cola de entregas.' }, { status: 503 })
