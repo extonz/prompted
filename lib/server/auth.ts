@@ -7,7 +7,7 @@ const SESSION_SECONDS = 60 * 60 * 24 * 7
 
 function secret() {
   const value = process.env.AUTH_SECRET
-  if (!value || value.length < 32) throw new Error('AUTH_SECRET debe tener al menos 32 caracteres.')
+  if (!value || value.length < 32) throw new Error('AUTH_SECRET must be at least 32 characters long.')
   return new TextEncoder().encode(value)
 }
 
@@ -66,7 +66,7 @@ export async function getCurrentProfile(): Promise<PromptedProfile | null> {
 
 export async function requireProfile() {
   const profile = await getCurrentProfile()
-  if (!profile) return { profile: null, response: Response.json({ error: 'Inicia sesión con Hack Club para continuar.' }, { status: 401 }) }
+  if (!profile) return { profile: null, response: Response.json({ error: 'Sign in with Hack Club to keep going.' }, { status: 401 }) }
   return { profile, response: null }
 }
 
@@ -74,7 +74,7 @@ export async function requireStaff() {
   const result = await requireProfile()
   if (result.response) return result
   if (!result.profile || !['admin', 'reviewer'].includes(result.profile.role)) {
-    return { profile: null, response: Response.json({ error: 'Esta zona es solo para el equipo de Prompted.' }, { status: 403 }) }
+    return { profile: null, response: Response.json({ error: 'This part of Prompted is for the team.' }, { status: 403 }) }
   }
   return result
 }
