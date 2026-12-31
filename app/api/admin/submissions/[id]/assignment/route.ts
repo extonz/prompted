@@ -9,11 +9,11 @@ export async function PUT(request: Request, context: Context) {
   const { id } = await context.params
   const body = await request.json() as { reviewer_id?: string | null }
   if (body.reviewer_id !== null && typeof body.reviewer_id !== 'string') {
-    return Response.json({ error: 'Elige una persona del equipo.' }, { status: 400 })
+    return Response.json({ error: 'Choose someone from the team.' }, { status: 400 })
   }
   const { error } = await (getSupabaseAdmin() as any).rpc('prompted_assign_reviewer', {
     p_actor_id: auth.profile!.id, p_project_id: id, p_reviewer_id: body.reviewer_id || null,
   })
-  if (error) return Response.json({ error: 'No se pudo actualizar la asignación.' }, { status: 409 })
+  if (error) return Response.json({ error: 'Couldn’t update the reviewer assignment.' }, { status: 409 })
   return Response.json({ ok: true })
 }
