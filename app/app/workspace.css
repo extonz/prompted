@@ -159,3 +159,5 @@
   .modal-card { padding: 21px 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .workspace *, .workspace *::before, .workspace *::after { transition-duration: .01ms !important; } }
+.project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.project-actions .button { min-width: 120px; }
