@@ -229,6 +229,7 @@ export default function WorkspacePage() {
                 <div><span>Live demo</span>{selected.demo_url ? <a href={selected.demo_url} target="_blank" rel="noreferrer">Open demo ↗</a> : <strong>Not added yet</strong>}</div>
                 <div><span>Started</span><strong>{new Date(selected.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</strong></div>
               </div>
+              <p className="tracker-note">Time tracking isn’t connected yet, so we won’t show made-up hours. Your project and build updates are saved for real.</p>
 
               {editable ? (
                 <div className="project-actions">
@@ -290,6 +291,7 @@ export default function WorkspacePage() {
                 <div><span>In progress</span><strong>{projects.filter(project => ['draft', 'changes_requested'].includes(project.status)).length}</strong></div>
                 <div><span>Shipped</span><strong>{projects.filter(project => project.status !== 'draft').length}</strong></div>
               </div>
+              <p className="tracker-note overview-tracker-note">Time tracking isn’t connected yet. We’ll show hours here once there’s a real source to verify them.</p>
               {projects.length ? (
                 <div className="project-list">
                   {projects.map(project => (
