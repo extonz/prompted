@@ -9,8 +9,8 @@ export async function GET(_request: Request, context: Context) {
   const { id } = await context.params
   const db = getSupabaseAdmin()
   const { data: project, error } = await db.from('projects').select('*').eq('id', id).eq('user_id', auth.profile!.id).maybeSingle()
-  if (error) return Response.json({ error: 'No se pudo cargar el proyecto.' }, { status: 503 })
-  if (!project) return Response.json({ error: 'No encontramos ese proyecto.' }, { status: 404 })
+  if (error) return Response.json({ error: 'Couldn’t load that project.' }, { status: 503 })
+  if (!project) return Response.json({ error: 'We couldn’t find that project.' }, { status: 404 })
   const { data: devlogs } = await db.from('devlogs').select('id,title,body,created_at').eq('project_id', id).order('created_at', { ascending: false })
   return Response.json({ project, devlogs: devlogs || [] })
 }
@@ -24,17 +24,17 @@ export async function PATCH(request: Request, context: Context) {
   for (const [input, column] of [['title','title'],['description','description'],['repo_url','repo_url'],['demo_url','demo_url']] as const) {
     if (typeof body[input] === 'string') allowed[column] = (body[input] as string).trim() || null
   }
-  if (typeof allowed.title === 'string' && (allowed.title.length < 2 || allowed.title.length > 100)) return Response.json({ error: 'El nombre debe tener entre 2 y 100 caracteres.' }, { status: 400 })
-  if (typeof allowed.description === 'string' && allowed.description.length > 3000) return Response.json({ error: 'La descripción es demasiado larga.' }, { status: 400 })
+  if (typeof allowed.title === 'string' && (allowed.title.length < 2 || allowed.title.length > 100)) return Response.json({ error: 'Project names need to be between 2 and 100 characters.' }, { status: 400 })
+  if (typeof allowed.description === 'string' && allowed.description.length > 3000) return Response.json({ error: 'That description is a little too long.' }, { status: 400 })
   for (const key of ['repo_url','demo_url']) {
     const value = allowed[key]
     if (typeof value === 'string' && value) {
       try { const url = new URL(value); if (!['http:','https:'].includes(url.protocol)) throw new Error() }
-      catch { return Response.json({ error: 'Los enlaces deben ser URLs válidas.' }, { status: 400 }) }
+      catch { return Response.json({ error: 'Links need to be valid URLs.' }, { status: 400 }) }
     }
   }
   const { data, error } = await getSupabaseAdmin().from('projects').update({ ...allowed, updated_at: new Date().toISOString() }).eq('id', id).eq('user_id', auth.profile!.id).in('status', ['draft','changes_requested']).select('*').maybeSingle()
-  if (error) return Response.json({ error: 'No se pudo guardar el proyecto.' }, { status: 503 })
-  if (!data) return Response.json({ error: 'Solo puedes editar proyectos que todavía no has enviado o que necesitan cambios.' }, { status: 409 })
+  if (error) return Response.json({ error: 'Couldn’t save your project.' }, { status: 503 })
+  if (!data) return Response.json({ error: 'You can only edit a draft or a project that needs changes.' }, { status: 409 })
   return Response.json({ project: data })
 }
