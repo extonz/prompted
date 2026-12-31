@@ -16,7 +16,7 @@ export async function POST(request: Request, context: Context) {
   if (note.length < 8 || note.length > 3000) {
     return Response.json({ error: 'Escribe una nota de al menos 8 caracteres para explicar la decisión.' }, { status: 400 })
   }
-  const { data, error } = await getSupabaseAdmin().rpc('prompted_review_submission', {
+  const { data, error } = await (getSupabaseAdmin() as any).rpc('prompted_review_submission', {
     p_actor_id: auth.profile!.id, p_project_id: id, p_verdict: verdict, p_note: note,
   })
   if (error) {
