@@ -26,8 +26,9 @@ export async function POST(request: Request, context: Context) {
     return Response.json({ error: 'El avance necesita un título y una descripción de entre 10 y 4.000 caracteres.' }, { status: 400 })
   }
   const db = getSupabaseAdmin()
-  const { data: project } = await db.from('projects').select('id').eq('id', id).eq('user_id', auth.profile!.id).maybeSingle()
+  const { data: project } = await db.from('projects').select('id,status').eq('id', id).eq('user_id', auth.profile!.id).maybeSingle()
   if (!project) return Response.json({ error: 'No encontramos ese proyecto.' }, { status: 404 })
+  if (!['draft','changes_requested'].includes(project.status)) return Response.json({ error: 'Los avances quedan bloqueados mientras el proyecto está enviado o ya tiene una decisión.' }, { status: 409 })
   const { data, error } = await db.from('devlogs').insert({ project_id: id, user_id: auth.profile!.id, title, body: content }).select('id,title,body,created_at').single()
   if (error) return Response.json({ error: 'No se pudo guardar el avance.' }, { status: 503 })
   return Response.json({ devlog: data }, { status: 201 })
