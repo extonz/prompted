@@ -161,3 +161,6 @@
 @media (prefers-reduced-motion: reduce) { .workspace *, .workspace *::before, .workspace *::after { transition-duration: .01ms !important; } }
 .project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
 .project-actions .button { min-width: 120px; }
+
+.tracker-note { margin: 0 0 20px; color: #858286; font-size: .76rem; line-height: 1.55; }
+.overview-tracker-note { margin-top: -18px; margin-bottom: 25px; }
