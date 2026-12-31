@@ -38,6 +38,6 @@ Open http://localhost:3000.
 3. **Vercel:** add the server-only environment variables from `.env.example` to the Preview and Production environments.
 4. **Staff access:** add the Hack Club identity IDs of initial administrators to `PROMPTED_ADMIN_HCA_IDS`. Reviewer roles can then be granted in the database by an administrator.
 
-Never expose `SUPABASE_SERVICE_ROLE_KEY`, `HACKCLUB_CLIENT_SECRET` or `AUTH_SECRET) in browser code or `NEXT_PUBLIC_*` variables.
+Never expose `SUPABASE_SERVICE_ROLE_KEY`, `HACKCLUB_CLIENT_SECRET` or `AUTH_SECRET in browser code or `NEXT_PUBLIC_*` variables.
 
 See [docs/platform-setup.md](docs/platform-setup.md) for the setup sequence and current integration boundaries.
