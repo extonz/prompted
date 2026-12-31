@@ -10,7 +10,7 @@ In Supabase:
 1. Create a project named `prompted` in the organization you choose.
 2. Wait until the project is healthy.
 3. Apply `supabase/migrations/20261231000000_prompted_platform.sql`.
-4. Copy the project URL and the server-side service role key.
+4. Copy the project URL and the server-side service role key.\n\nThe dedicated Prompted project is already provisioned in EU West (Ireland), and both the platform foundation and foreign-key index migrations have been applied.
 
 Add these variables to Vercel Preview and Production:
 
@@ -24,9 +24,9 @@ The migration creates profiles, projects, devlogs, activity events, reviewer ass
 
 ## 2. Register Hack Club Auth
 
-Create an OAuth application in Hack Club Auth's Developer Apps.
+Create an OAuth application in [Hack Club Auth Developer Apps](https://auth.hackclub.com/developer/apps).
 
-- Redirect URI: `https://YOUR_PREVIEW_OR_PRODUCTION_HOST/auth/hackclub/callback`
+- Preview redirect URI: `https://prompted-git-feat-real-platform-foundation-extonzs-projects.vercel.app/auth/hackclub/callback`\n- Production redirect URI: use the final production hostname plus `/auth/hackclub/callback`
 - Scopes: `openid profile email verification_status`
 - Grant type: authorization code
 
@@ -68,4 +68,4 @@ For the first administrator, add the Hack Club identity ID to `PROMPTED_ADMIN_HC
 6. Open `/admin`, inspect the submission and devlogs, assign a reviewer, and record a decision.
 7. Confirm the participant dashboard shows the updated status.
 
-The preview branch can build without credentials, but authenticated routes will return a setup/authentication error until the services are provisioned.
+The preview branch builds without Hack Club OAuth credentials, but sign-in and the protected admin area cannot work until `HACKCLUB_CLIENT_ID`, `HACKCLUB_CLIENT_SECRET`, and `PROMPTED_ADMIN_HCA_IDS` are set. `AUTH_SECRET` and the preview callback URL are already configured in Vercel.\n\nNo sample participants, projects, hours, rewards or review outcomes are seeded. The database starts empty and every visible count comes from real records.
