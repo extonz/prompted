@@ -11,9 +11,9 @@ export async function POST(_request: Request, context: Context) {
     p_owner_id: auth.profile!.id, p_project_id: id,
   })
   if (error) {
-    if (error.message.includes('repository required')) return Response.json({ error: 'Añade el enlace a tu repositorio antes de enviar el proyecto.' }, { status: 400 })
-    if (error.message.includes('not project owner')) return Response.json({ error: 'No puedes enviar un proyecto que no es tuyo.' }, { status: 404 })
-    return Response.json({ error: 'Este proyecto no se puede enviar ahora mismo.' }, { status: 409 })
+    if (error.message.includes('repository required')) return Response.json({ error: 'Add your repository link before shipping this project.' }, { status: 400 })
+    if (error.message.includes('not project owner')) return Response.json({ error: 'You can only ship your own projects.' }, { status: 404 })
+    return Response.json({ error: 'This project can’t be shipped right now.' }, { status: 409 })
   }
   return Response.json({ result: data })
 }
