@@ -55,6 +55,6 @@ export async function GET(request: Request) {
       can_assign: auth.profile!.role === 'admin',
     })
   } catch {
-    return Response.json({ error: 'No se pudo cargar la cola de entregas.' }, { status: 503 })
+    return Response.json({ error: 'Couldn’t load the review queue.' }, { status: 503 })
   }
 }
