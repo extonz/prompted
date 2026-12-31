@@ -7,7 +7,7 @@ export async function POST(_request: Request, context: Context) {
   const auth = await requireProfile()
   if (auth.response) return auth.response
   const { id } = await context.params
-  const { data, error } = await getSupabaseAdmin().rpc('prompted_ship_project', {
+  const { data, error } = await (getSupabaseAdmin() as any).rpc('prompted_ship_project', {
     p_owner_id: auth.profile!.id, p_project_id: id,
   })
   if (error) {
