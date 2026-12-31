@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 import './workspace.css'
 
 type ProjectStatus = 'active' | 'submitted' | 'in_review' | 'changes_requested' | 'approved'
@@ -57,7 +58,7 @@ export default function WorkspacePage() {
   const reviewProjects = projects.filter(project => project.status === 'submitted' || project.status === 'in_review')
   const totalHours = projects.reduce((sum, project) => sum + project.hours, 0)
 
-  function createProject(event: React.FormEvent<HTMLFormElement>) {
+  function createProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const project: Project = {
       ...form,
@@ -74,7 +75,7 @@ export default function WorkspacePage() {
     setNotice('Project created. Your workspace is ready.')
   }
 
-  function addDevlog(event: React.FormEvent<HTMLFormElement>) {
+  function addDevlog(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!selected) return
     const entry: Devlog = { id: crypto.randomUUID(), ...log, date: new Date().toISOString() }
