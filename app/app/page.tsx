@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 import './workspace.css'
 
 type Project = { id:string; title:string; description:string; repo_url:string|null; demo_url:string|null; status:string; created_at:string }
@@ -26,7 +27,7 @@ export default function WorkspacePage(){
  }
  useEffect(()=>{void load()},[])
  useEffect(()=>{if(!selectedId){setLogs([]);return}fetch('/api/projects/'+selectedId+'/devlogs',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error);setLogs(d.devlogs||[])}).catch(e=>setError(e instanceof Error?e.message:'No se pudieron cargar los avances.'))},[selectedId])
- async function createProject(e:React.FormEvent<HTMLFormElement>){
+ async function createProject(e:FormEvent<HTMLFormElement>){
   e.preventDefault();setError('')
   const r=await fetch('/api/projects',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(form)}),d=await r.json()
   if(!r.ok){setError(d.error||'No se pudo guardar.');return}
