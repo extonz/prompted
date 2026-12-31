@@ -2,32 +2,42 @@
 
 **Train it. Teach it. Ship it.**
 
-An AI-focused Hack Club YSWS concept. Participants build tiny, specialized AI models from scratch or train existing models, track eligible work, and earn 5 tokens for each approved hour.
+An AI-focused Hack Club YSWS: build a small, specialised AI model, test it, document what you learn and share the result.
 
-## Website
+## Product
 
-The landing page is built with Next.js and the official Hack Club Design System (Theme v2).
+- The public landing page and RSVP remain separate from the participant platform.
+- `/app` is the participant workspace: Hack Club sign-in, project drafts, devlogs and project submission.
+- `/admin` is the staff review queue: real submissions, reviewer assignments, evidence and recorded decisions.
+- The application stores project data in Supabase. It does not seed fake participants, submissions or hours.
+- Rewards and time eligibility are deliberately not calculated yet. The program rules and the time-tracking integration must be confirmed before credits can be issued.
 
-### Design references
+## Design references
 
 - [Hack Club Design System](https://design.hackclub.com/)
 - [Bashed Demo](https://github.com/hackclub/bashed-demo)
 - [Voyage](https://github.com/hackclub/voyage)
 - [TTY](https://github.com/hackclub/tty)
 
-These projects informed the page's product storytelling, responsive composition, visual details, and clarity. Their designs and source code have not been copied.
+Voyage informed the project lifecycle, devlog evidence, review queue, reviewer assignments and event history. Its Rails implementation is a reference for behaviour; Prompted keeps its own Next.js architecture.
 
-## Development
+## Local development
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-## Notes
+## Required services
 
-- The navigation, buttons, email signup, callout, headings, layout sections, and footer use Hack Club Theme v2 web components.
-- The email signup redirects to https://hackclub.rsvp/prompted and forwards the entered address as an `email` query parameter.
-- Program operations, review rules, and store inventory are intentionally described as subject to final confirmation where details are not yet settled.
+1. **Supabase:** create a dedicated project for Prompted and apply `supabase/migrations/20261231000000_prompted_platform.sql`.
+2. **Hack Club Auth:** register an OAuth app with callback `https://YOUR_DOMAIN/auth/hackclub/callback` and scopes `openid profile email verification_status`.
+3. **Vercel:** add the server-only environment variables from `.env.example` to the Preview and Production environments.
+4. **Staff access:** add the Hack Club identity IDs of initial administrators to `PROMPTED_ADMIN_HCA_IDS`. Reviewer roles can then be granted in the database by an administrator.
+
+Never expose `SUPABASE_SERVICE_ROLE_KEY`, `HACKCLUB_CLIENT_SECRET` or `AUTH_SECRET) in browser code or `NEXT_PUBLIC_*` variables.
+
+See [docs/platform-setup.md](docs/platform-setup.md) for the setup sequence and current integration boundaries.
