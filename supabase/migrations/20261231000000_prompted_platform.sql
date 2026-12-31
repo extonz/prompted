@@ -125,8 +125,13 @@ begin
     insert into public.review_assignments(project_id, reviewer_id, assigned_by)
       values (p_project_id, p_reviewer_id, p_actor_id);
   end if;
-  update public.projects set status = 'in_review', updated_at = now()
-    where id = p_project_id and status = 'submitted';
+  if p_reviewer_id is not null then
+    update public.projects set status = 'in_review', updated_at = now()
+      where id = p_project_id and status = 'submitted';
+  else
+    update public.projects set status = 'submitted', updated_at = now()
+      where id = p_project_id and status = 'in_review';
+  end if;
   insert into public.project_events(project_id, actor_id, kind, details)
     values (p_project_id, p_actor_id, 'review_assignment',
       jsonb_build_object('reviewer_id', p_reviewer_id));
