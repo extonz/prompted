@@ -9,6 +9,7 @@ type HcaIdentity = {
   last_name?: string
   name?: string
   email?: string
+  primary_email?: string
   ysws_eligible?: boolean
   verification_status?: string
 }
@@ -60,7 +61,7 @@ export async function GET(request: NextRequest) {
       profileId = existing.id
       const update: Record<string, unknown> = {
         display_name: displayName,
-        email: identity.primary_email || identity.email || null,
+        email: identity.primary_email || identity.primary_email || identity.email || null,
         ysws_eligible: typeof identity.ysws_eligible === 'boolean' ? identity.ysws_eligible : null,
         verification_status: identity.verification_status || null,
         updated_at: new Date().toISOString(),
@@ -70,7 +71,7 @@ export async function GET(request: NextRequest) {
       if (error) throw error
     } else {
       const { data, error } = await db.from('profiles').insert({
-        hack_club_id: identity.id, display_name: displayName, email: identity.email || null,
+        hack_club_id: identity.id, display_name: displayName, email: identity.primary_email || identity.email || null,
         role: adminIds.includes(identity.id) ? 'admin' : 'participant',
         ysws_eligible: typeof identity.ysws_eligible === 'boolean' ? identity.ysws_eligible : null,
         verification_status: identity.verification_status || null,
