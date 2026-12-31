@@ -6,6 +6,6 @@ export async function GET() {
     if (!profile) return Response.json({ user: null })
     return Response.json({ user: profile })
   } catch {
-    return Response.json({ error: 'La plataforma todavía no está conectada a la base de datos.' }, { status: 503 })
+    return Response.json({ error: 'Prompted can’t reach its database right now.' }, { status: 503 })
   }
 }
