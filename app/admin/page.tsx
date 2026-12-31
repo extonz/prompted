@@ -183,7 +183,7 @@ export default function AdminPage() {
                       <h3>Project history</h3>
                       {selected.events.map(event => (
                         <article className="admin-event" key={event.id}>
-                          <span>{event.kind.replaceAll('_', ' ')} · {new Date(event.created_at).toLocaleString('en-US')}</span>
+                          <span>{event.kind.replace(/_/g, ' ')} · {new Date(event.created_at).toLocaleString('en-US')}</span>
                           {typeof event.details.note === 'string' ? <p>{event.details.note}</p> : null}
                         </article>
                       ))}
