@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
       profileId = existing.id
       const update: Record<string, unknown> = {
         display_name: displayName,
-        email: identity.email || null,
+        email: identity.primary_email || identity.email || null,
         ysws_eligible: typeof identity.ysws_eligible === 'boolean' ? identity.ysws_eligible : null,
         verification_status: identity.verification_status || null,
         updated_at: new Date().toISOString(),
